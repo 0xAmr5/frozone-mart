@@ -21,8 +21,8 @@
 
     <form id="loginForm" class="login-form">
       <div class="field-col">
-        <label>البريد الإلكتروني للإدارة</label>
-        <input id="adminEmail" type="email" required placeholder="admin@frozone.com" class="admin-input" dir="ltr" />
+        <label>رقم موبايل الإدارة (11 رقم)</label>
+        <input id="adminPhone" type="tel" inputmode="numeric" maxlength="11" required placeholder="01126537375" class="admin-input" dir="ltr" />
       </div>
 
       <div class="field-col">
@@ -48,23 +48,36 @@
       if (user) window.location.href = "/admin/index.html";
     });
 
+    const phoneInput = document.getElementById("adminPhone");
     const form = document.getElementById("loginForm");
     const errorBox = document.getElementById("loginError");
     const btn = document.getElementById("loginBtn");
 
+    phoneInput.addEventListener("input", () => {
+      phoneInput.value = phoneInput.value.replace(/[^0-9]/g, "").slice(0, 11);
+    });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       errorBox.classList.add("hidden");
+
+      const phone = phoneInput.value.trim();
+      if (!/^01[0125][0-9]{8}$/.test(phone)) {
+        errorBox.textContent = "يرجى إدخال رقم موبايل مصري صحيح مكون من 11 رقم (010 / 011 / 012 / 015)";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+
       btn.disabled = true;
       btn.textContent = "جاري التحقق...";
 
       try {
-        const email = document.getElementById("adminEmail").value.trim();
+        const mappedEmail = `${phone}@frozone.com`;
         const password = document.getElementById("adminPassword").value;
-        await signInWithEmailAndPassword(auth, email, password);
+        await signInWithEmailAndPassword(auth, mappedEmail, password);
         window.location.href = "/admin/index.html";
       } catch (err) {
-        errorBox.textContent = "بيانات الدخول غير صحيحة، تأكد من البريد وكلمة المرور";
+        errorBox.textContent = "رقم الموبايل أو كلمة المرور غير صحيحة";
         errorBox.classList.remove("hidden");
         btn.disabled = false;
         btn.textContent = "دخول لوحة التحكم";
