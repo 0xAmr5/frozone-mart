@@ -1,7 +1,11 @@
 {
   "rewrites": [
     { "source": "/", "destination": "/home/index.html" },
+    { "source": "/style.css", "destination": "/home/style.css" },
+    { "source": "/store.js", "destination": "/home/store.js" },
     { "source": "/admin", "destination": "/admin/index.html" },
-    { "source": "/login", "destination": "/admin/login.html" }
+    { "source": "/login", "destination": "/admin/login.html" },
+    { "source": "/admin.css", "destination": "/admin/admin.css" },
+    { "source": "/admin.js", "destination": "/admin/admin.js" }
   ]
 }
