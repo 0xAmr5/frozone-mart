@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FroZone Mart | فروزون للمجمدات والمنتجات الغذائية</title>
+  <link rel="icon" type="image/png" href="../shared/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div id="secretBrandTrigger" class="brand-box">
+        <img src="../shared/logo.png" alt="FroZone Mart" class="brand-logo" />
+        <div class="brand-titles">
+          <h1>FroZone Mart</h1>
+          <span>فروزون • مول بانوراما، مدينة الشروق</span>
+        </div>
+      </div>
+
+      <nav class="header-actions">
+        <a href="https://maps.app.goo.gl/9jma8z2cb1juXtvUA?g_st=ac" target="_blank" rel="noopener" class="nav-pill" title="موقع الفرع">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="hide-xs">موقع الفرع</span>
+        </a>
+        <a href="tel:01126537375" class="nav-pill" title="اتصال مباشر">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="hide-xs" dir="ltr">0112 653 7375</span>
+        </a>
+        <button id="themeToggle" type="button" class="icon-btn" title="تغيير المظهر" aria-label="تغيير المظهر">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-wrapper">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>توصيل مبرد وسريع لـ الشروق 1 والشروق 2</span>
+          </div>
+          <h2>جودة المطاعم وتوفير الجملة في بيتك</h2>
+          <p>تشكيلة منتقاة بعناية من أرقى علامات المجمدات، مصنعات اللحوم والدواجن، البطاطس، الأجبان والصوصات. اطلب مباشرة أونلاين وادفع كاش أو إنستا باي أو فودافون كاش.</p>
+          <div class="hero-cta-row">
+            <a href="#catalogSection" class="btn-hero-primary">استعراض قائمة الأسعار</a>
+            <button id="heroOpenCartBtn" type="button" class="btn-hero-secondary">فتح سلة الطلبات</button>
+          </div>
+        </div>
+
+        <aside class="hero-info-card">
+          <div class="info-card-head">
+            <img src="../shared/logo.png" alt="FroZone" />
+            <div>
+              <strong>فرع مول بانوراما</strong>
+              <span>مدينة الشروق • خدمة التوصيل والاستلام</span>
+            </div>
+          </div>
+          <div class="info-specs">
+            <div class="spec-row">
+              <span class="spec-label">توصيل الشروق 1</span>
+              <span id="heroFeeZ1" class="spec-val">45 ج.م</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">توصيل الشروق 2</span>
+              <span id="heroFeeZ2" class="spec-val">50 ج.م</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">طرق الدفع</span>
+              <span class="spec-val">كاش • إنستا باي • فودافون كاش</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">الخط الساخن</span>
+              <span class="spec-val" dir="ltr">0112 653 7375</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogSection" class="controls-bar">
+    <div class="container">
+      <div class="search-wrap">
+        <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" class="search-input" placeholder="ابحث بالاسم أو العلامة التجارية (ولعتين، ستربس، موزاريلا، فارم فريتس)..." />
+      </div>
+      <div id="categoriesBar" class="categories-scroll"></div>
+    </div>
+  </section>
+
+  <main class="container catalog-section">
+    <div class="catalog-header">
+      <div>
+        <h3 id="currentCategoryTitle">جميع المنتجات</h3>
+        <p class="catalog-sub">الأسعار محدثة لحظياً • اختر الكمية المناسبة وأضفها للسلة</p>
+      </div>
+      <span id="productsCount" class="count-badge">0 صنف</span>
+    </div>
+    <div id="productsGrid" class="products-grid"></div>
+  </main>
+
+  <div id="floatingCartBar" class="floating-cart hidden">
+    <button id="openCartBtn" type="button" class="cart-trigger">
+      <span class="cart-trigger-right">
+        <span id="cartBadgeCount" class="cart-badge">0</span>
+        <span>مراجعة السلة وإتمام الطلب</span>
+      </span>
+      <span id="cartBarTotal" class="cart-bar-price">0 ج.م</span>
+    </button>
+  </div>
+
+  <!-- Order Drawer -->
+  <div id="cartModal" class="modal-backdrop hidden">
+    <div class="modal-drawer">
+      <div class="modal-header">
+        <div>
+          <h3>إتمام الطلب</h3>
+          <p>حدد منطقة التوصيل وطريقة الدفع المناسبة</p>
+        </div>
+        <button id="closeCartBtn" type="button" class="close-btn" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="section-label-row">
+          <span>الأصناف المختارة</span>
+          <button id="clearCartBtn" type="button" class="link-danger">إفراغ السلة</button>
+        </div>
+        <div id="cartItemsList" class="cart-items-list"></div>
+
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>الاسم بالكامل *</label>
+              <input id="custName" type="text" required placeholder="الاسم ثلاثي" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>رقم الموبايل *</label>
+              <input id="custPhone" type="tel" required placeholder="01xxxxxxxxx" class="form-control" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>طريقة الاستلام ومنطقة التوصيل *</label>
+            <select id="deliveryZoneSelect" class="form-control"></select>
+          </div>
+
+          <div id="deliveryFieldsBox" class="sub-card-box">
+            <div class="form-group">
+              <label>العنوان التفصيلي *</label>
+              <input id="custAddress" type="text" required placeholder="المجاورة / الحي / رقم العمارة والشقة" class="form-control" />
+            </div>
+
+            <div class="form-group">
+              <div class="label-with-action">
+                <label>لوكيشن التوصيل (Google Maps)</label>
+                <button id="detectLocationBtn" type="button" class="btn-gps">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                  <span>تحديد موقعي الحالي GPS</span>
+                </button>
+              </div>
+              <input id="custLocationUrl" type="url" placeholder="اضغط تحديد موقعي أو الصق رابط خرائط جوجل هنا" class="form-control" dir="ltr" />
+              <p id="locationStatusText" class="field-hint"></p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>وسيلة الدفع *</label>
+            <select id="paymentMethod" class="form-control">
+              <option value="كاش عند الاستلام">كاش عند الاستلام (بدون رسوم إضافية)</option>
+              <option value="إنستا باي (InstaPay)">إنستا باي InstaPay (بدون رسوم إضافية)</option>
+              <option value="فودافون كاش">فودافون كاش (+5 ج.م رسوم سحب لكل 1000 ج.م)</option>
+            </select>
+          </div>
+
+          <!-- Electronic Payment Transfer Box -->
+          <div id="ePaymentBox" class="sub-card-box transfer-box hidden">
+            <div class="transfer-header">
+              <strong id="transferTitle">بيانات التحويل عبر إنستا باي</strong>
+              <span id="transferFeeBadge" class="fee-tag">بدون رسوم إضافية</span>
+            </div>
+
+            <div class="account-copy-row">
+              <div>
+                <span class="acc-label" id="transferAccountLabel">حساب / رقم التحويل:</span>
+                <strong id="transferAccountValue" class="acc-number" dir="ltr">01126537375</strong>
+              </div>
+              <button id="copyAccountBtn" type="button" class="btn-copy">نسخ الرقم</button>
+            </div>
+
+            <div class="transfer-amount-note">
+              <span>المبلغ المطلوب تحويله:</span>
+              <strong id="transferExactAmount">0 ج.م</strong>
+            </div>
+
+            <div class="form-group">
+              <label>إرفاق سكرين شوت التحويل *</label>
+              <label for="paymentScreenshotInput" class="upload-dropzone" id="uploadDropzone">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span id="uploadLabelText">اضغط لاختيار صورة إيصال التحويل</span>
+              </label>
+              <input id="paymentScreenshotInput" type="file" accept="image/*" class="hidden-file-input" />
+              <div id="screenshotPreviewWrap" class="screenshot-preview-wrap hidden">
+                <img id="screenshotPreviewImg" alt="معاينة التحويل" />
+                <button id="removeScreenshotBtn" type="button" class="btn-remove-img">إزالة الصورة</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>ملاحظات إضافية</label>
+            <input id="custNotes" type="text" placeholder="مثال: حار / بارد، موعد استلام مفضل..." class="form-control" />
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>إجمالي الأصناف</span>
+              <strong id="subtotalText">0 ج.م</strong>
+            </div>
+            <div class="summary-row">
+              <span>رسوم التوصيل (<span id="selectedZoneLabel">الشروق 1</span>)</span>
+              <strong id="deliveryText">45 ج.م</strong>
+            </div>
+            <div id="cashFeeRow" class="summary-row fee-row hidden">
+              <span>رسوم سحب فودافون كاش</span>
+              <strong id="cashFeeText">0 ج.م</strong>
+            </div>
+            <div class="summary-row total">
+              <span>الإجمالي المستحق</span>
+              <span id="grandTotalText">0 ج.م</span>
+            </div>
+          </div>
+
+          <button id="submitOrderBtn" type="submit" class="submit-order-btn">تأكيد الطلب وإرساله للمتجر</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div id="successModal" class="center-modal-backdrop hidden">
+    <div class="success-card">
+      <div class="success-icon-circle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3>تم استلام طلبك بنجاح</h3>
+      <p>تم تسجيل طلبك مباشرة لدى إدارة FroZone Mart وجاري مراجعته وتجهيزه الآن.</p>
+      <div class="order-ref-box">
+        <span>رقم مرجع الطلب</span>
+        <strong id="successOrderCode" dir="ltr">#FZ-0000</strong>
+      </div>
+      <div class="success-meta">
+        <div><span>الإجمالي:</span> <strong id="successOrderTotal">0 ج.م</strong></div>
+        <div><span>طريقة الدفع:</span> <strong id="successOrderPay">-</strong></div>
+      </div>
+      <button id="closeSuccessModalBtn" type="button" class="btn-hero-primary w-full">متابعة التسوق</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>FroZone Mart • فروزون</strong>
+        <p>مول بانوراما، مدينة الشروق — القاهرة</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.facebook.com/share/1DPq67Nbgj/" target="_blank" rel="noopener">فيسبوك</a>
+        <a href="https://t.me/frozonefood" target="_blank" rel="noopener">تليجرام</a>
+        <a href="https://maps.app.goo.gl/9jma8z2cb1juXtvUA?g_st=ac" target="_blank" rel="noopener">الخريطة</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./store.js"></script>
+</body>
+</html>

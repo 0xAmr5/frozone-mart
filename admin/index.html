@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FroZone OS | لوحة الإدارة والعمليات</title>
+  <link rel="icon" type="image/png" href="../shared/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../shared/logo.png" alt="FroZone" />
+        <div>
+          <strong>FroZone OS</strong>
+          <span>إدارة المتجر والدليفري</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button id="navOrders" type="button" class="nav-item active">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>الطلبات الواردة</span>
+          <span id="navNewBadge" class="nav-badge">0</span>
+        </button>
+
+        <button id="navNewOrder" type="button" class="nav-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+          <span>تسجيل طلب هاتفي</span>
+        </button>
+
+        <button id="navProducts" type="button" class="nav-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>الأسعار والعروض</span>
+        </button>
+
+        <button id="navDelivery" type="button" class="nav-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>التوصيل وحسابات الدفع</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../home/index.html" target="_blank" class="btn-outline w-full">معاينة واجهة المتجر</a>
+        <button id="logoutBtn" type="button" class="btn-danger w-full">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">إدارة الطلبات المباشرة</h1>
+          <p id="pageSubtitle">متابعة الطلبات ومراجعة إيصالات الدفع وطباعة البونات</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="adminThemeToggle" type="button" class="btn-outline" title="تبديل الوضع الليلي والنهاري">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span id="themeLabelText">وضع نهاري</span>
+          </button>
+          <a href="../home/index.html" target="_blank" class="btn-outline mobile-only">المتجر</a>
+          <button id="mobileLogoutBtn" type="button" class="btn-danger mobile-only">خروج</button>
+        </div>
+      </header>
+
+      <div class="mobile-nav-strip">
+        <button type="button" data-mnav="navOrders" class="m-tab active">الطلبات</button>
+        <button type="button" data-mnav="navNewOrder" class="m-tab">+ طلب هاتفي</button>
+        <button type="button" data-mnav="navProducts" class="m-tab">الأسعار</button>
+        <button type="button" data-mnav="navDelivery" class="m-tab">التوصيل والدفع</button>
+      </div>
+
+      <main class="content-wrap">
+        <section class="stats-grid">
+          <div class="stat-card">
+            <span>طلبات جديدة</span>
+            <strong id="statNew" class="text-amber">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>قيد التجهيز والتوصيل</span>
+            <strong id="statActive" class="text-sky">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>طلبات مكتملة</span>
+            <strong id="statDone" class="text-emerald">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>إجمالي المبيعات المحققة</span>
+            <strong id="statRevenue">0 ج.م</strong>
+          </div>
+        </section>
+
+        <!-- View 1: Orders -->
+        <section id="viewOrders" class="view-panel">
+          <div class="toolbar-row">
+            <div class="filter-pills" id="orderFilters">
+              <button type="button" data-filter="all" class="filter-chip active">الكل</button>
+              <button type="button" data-filter="new" class="filter-chip">جديد</button>
+              <button type="button" data-filter="preparing" class="filter-chip">قيد التجهيز</button>
+              <button type="button" data-filter="delivering" class="filter-chip">مع الطيار</button>
+              <button type="button" data-filter="completed" class="filter-chip">مكتمل</button>
+            </div>
+            <input id="orderSearchInput" type="search" placeholder="بحث برقم الطلب أو الاسم أو الموبايل..." class="admin-input search-compact" />
+          </div>
+
+          <div id="ordersList" class="orders-grid"></div>
+        </section>
+
+        <!-- View 2: Manual Phone Order -->
+        <section id="viewNewOrder" class="view-panel hidden">
+          <div class="panel-card">
+            <h3>تسجيل طلب هاتفي / كاشير مباشر</h3>
+            <p class="panel-desc">أضف الأصناف للطلب وحدد منطقة التوصيل ليتم تسجيله فوراً في قائمة الطلبات</p>
+
+            <form id="manualOrderForm" class="manual-grid">
+              <div class="manual-col">
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label>اسم العميل *</label>
+                    <input id="mCustName" type="text" required placeholder="اسم العميل" class="admin-input" />
+                  </div>
+                  <div class="field-group">
+                    <label>رقم الموبايل *</label>
+                    <input id="mCustPhone" type="tel" required placeholder="01xxxxxxxxx" class="admin-input" />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label>منطقة التوصيل *</label>
+                    <select id="mZoneSelect" class="admin-input"></select>
+                  </div>
+                  <div class="field-group">
+                    <label>وسيلة الدفع</label>
+                    <select id="mPayment" class="admin-input">
+                      <option value="كاش عند الاستلام">كاش عند الاستلام</option>
+                      <option value="إنستا باي (InstaPay)">إنستا باي (InstaPay)</option>
+                      <option value="فودافون كاش">فودافون كاش (+رسوم سحب)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label>العنوان التفصيلي</label>
+                  <input id="mAddress" type="text" placeholder="المجاورة / الحي / العمارة" class="admin-input" />
+                </div>
+
+                <div class="field-group">
+                  <label>رابط اللوكيشن (Google Maps) إن وجد</label>
+                  <input id="mLocationUrl" type="url" placeholder="https://maps.google.com/..." class="admin-input" dir="ltr" />
+                </div>
+
+                <div class="field-group">
+                  <label>ملاحظات</label>
+                  <input id="mNotes" type="text" placeholder="ملاحظات إضافية للطيار أو التجهيز..." class="admin-input" />
+                </div>
+              </div>
+
+              <div class="manual-col">
+                <div class="field-group">
+                  <label>اختر صنف لإضافته للطلب</label>
+                  <div class="picker-row">
+                    <select id="mProductPicker" class="admin-input flex-1"></select>
+                    <input id="mProductQty" type="number" min="1" value="1" class="admin-input qty-mini" />
+                    <button id="mAddProdBtn" type="button" class="btn-primary">إضافة</button>
+                  </div>
+                </div>
+
+                <div id="mCartList" class="m-cart-box">
+                  <p class="empty-muted">لم يتم إضافة أصناف بعد</p>
+                </div>
+
+                <div class="m-summary">
+                  <div><span>الأصناف:</span> <strong id="mSubtotal">0 ج.م</strong></div>
+                  <div><span>التوصيل:</span> <strong id="mDelivery">45 ج.م</strong></div>
+                  <div><span>رسوم فودافون كاش:</span> <strong id="mCashFee">0 ج.م</strong></div>
+                  <div class="total"><span>الإجمالي النهائي:</span> <strong id="mGrandTotal">0 ج.م</strong></div>
+                </div>
+
+                <button type="submit" class="btn-success w-full btn-lg">حفظ الطلب في الداش بورد</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- View 3: Products & Pricing -->
+        <section id="viewProducts" class="view-panel hidden">
+          <div class="panel-card">
+            <h3>إضافة صنف جديد للقائمة</h3>
+            <form id="addProductForm" class="add-form">
+              <input id="newProdName" type="text" required placeholder="اسم الصنف والوزن" class="admin-input" />
+              <select id="newProdCat" class="admin-input"></select>
+              <input id="newProdPrice" type="number" required placeholder="السعر (ج.م)" class="admin-input" />
+              <button type="submit" class="btn-success">حفظ الصنف</button>
+            </form>
+          </div>
+
+          <input id="adminSearchProd" type="search" placeholder="ابحث باسم الصنف لتعديل السعر أو تفعيل عرض خاص أو إخفاء الصنف..." class="admin-input w-full" />
+          <div id="adminProductsList" class="products-manage-list"></div>
+        </section>
+
+        <!-- View 4: Delivery Zones & Payment Accounts -->
+        <section id="viewDelivery" class="view-panel hidden">
+          <div class="panel-card">
+            <h3>حسابات التحويل الإلكتروني (إنستا باي وفودافون كاش)</h3>
+            <p class="panel-desc">تظهر هذه الأرقام للعميل عند اختيار الدفع الإلكتروني في المتجر</p>
+            <form id="paymentAccountsForm" class="form-row-2">
+              <div class="field-group">
+                <label>حساب أو رقم إنستا باي (InstaPay)</label>
+                <input id="cfgInstapay" type="text" required placeholder="01126537375 أو username@instapay" class="admin-input" dir="ltr" />
+              </div>
+              <div class="field-group">
+                <label>رقم محفظة فودافون كاش</label>
+                <input id="cfgVodafone" type="text" required placeholder="010xxxxxxxx" class="admin-input" dir="ltr" />
+              </div>
+              <div>
+                <button type="submit" class="btn-success">حفظ بيانات التحويل</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3>إدارة مناطق ورسوم التوصيل</h3>
+            <p class="panel-desc">أي تعديل هنا ينعكس فوراً في صفحة المتجر وحسابات الفواتير</p>
+
+            <div id="zonesManageList" class="zones-list"></div>
+
+            <form id="addZoneForm" class="add-zone-form">
+              <input id="newZoneName" type="text" required placeholder="اسم المنطقة الجديدة (مثال: توصيل مدينتي)" class="admin-input" />
+              <input id="newZoneFee" type="number" required min="0" placeholder="رسوم التوصيل (ج.م)" class="admin-input" />
+              <button type="submit" class="btn-primary">إضافة منطقة</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Viewing Transfer Screenshot -->
+  <div id="screenshotModal" class="lightbox-backdrop hidden">
+    <div class="lightbox-box">
+      <div class="lightbox-head">
+        <strong>صورة إيصال التحويل المرفقة</strong>
+        <button id="closeLightboxBtn" type="button" class="btn-danger btn-sm">إغلاق</button>
+      </div>
+      <img id="lightboxImage" alt="إيصال التحويل" />
+    </div>
+  </div>
+
+  <div id="liveAlertBanner" class="live-alert hidden">
+    <span>وصل طلب جديد الآن</span>
+  </div>
+
+  <div id="printArea" class="hidden"></div>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>

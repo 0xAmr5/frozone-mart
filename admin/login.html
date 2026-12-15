@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دخول الإدارة | فروزون - FroZone Mart</title>
+  <link rel="icon" type="image/png" href="../shared/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body class="login-page">
+
+  <div class="login-card">
+    <div class="login-head">
+      <img src="../shared/logo.png" alt="FroZone Mart" />
+      <h1 class="login-title">لوحة تحكم فروزون</h1>
+      <p class="login-sub">سجّل الدخول برقم الهاتف وكلمة المرور</p>
+    </div>
+
+    <form id="loginForm" class="login-form">
+      <div class="field-col">
+        <label>رقم الهاتف</label>
+        <input id="phoneInput" type="tel" required value="01126537375" class="admin-input" />
+      </div>
+      <div class="field-col">
+        <label>كلمة المرور</label>
+        <input id="passInput" type="password" required placeholder="••••••" class="admin-input" />
+      </div>
+
+      <p id="errorMsg" class="error-box hidden"></p>
+
+      <button id="loginBtn" type="submit" class="btn-primary login-submit">تسجيل الدخول</button>
+    </form>
+
+    <div class="login-back">
+      <a href="../home/index.html">← العودة لصفحة المتجر</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { auth } from "../shared/firebase-config.js";
+    import { signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) window.location.href = "./index.html";
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const phone = document.getElementById("phoneInput").value.trim();
+      const pass = document.getElementById("passInput").value;
+      const errEl = document.getElementById("errorMsg");
+      const btn = document.getElementById("loginBtn");
+
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "جاري التحقق...";
+
+      const email = phone.includes("@") ? phone : `${phone}@frozone.com`;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        window.location.href = "./index.html";
+      } catch (err) {
+        errEl.textContent = "رقم الهاتف أو كلمة المرور غير صحيحة";
+        errEl.classList.remove("hidden");
+        btn.disabled = false;
+        btn.textContent = "تسجيل الدخول";
+      }
+    });
+  </script>
+</body>
+</html>
