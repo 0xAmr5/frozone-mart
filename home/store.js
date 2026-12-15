@@ -29,7 +29,18 @@ const floatingCartBar = document.getElementById("floatingCartBar");
 const cartModal = document.getElementById("cartModal");
 const deliveryZoneSelect = document.getElementById("deliveryZoneSelect");
 const paymentMethodSelect = document.getElementById("paymentMethod");
+const custNameInput = document.getElementById("custName");
+const custPhoneInput = document.getElementById("custPhone");
 const toastEl = document.getElementById("toast");
+
+/* Strict Input Sanitization: Letters Only for Name, English 11 Digits for Phone */
+custNameInput.addEventListener("input", () => {
+  custNameInput.value = custNameInput.value.replace(/[^a-zA-Z\u0621-\u064A\s]/g, "");
+});
+
+custPhoneInput.addEventListener("input", () => {
+  custPhoneInput.value = custPhoneInput.value.replace(/[^0-9]/g, "").slice(0, 11);
+});
 
 let logoTapCount = 0;
 let logoTapTimer = null;
@@ -39,7 +50,7 @@ document.getElementById("secretBrandTrigger").addEventListener("click", () => {
   logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
   if (logoTapCount >= 5) {
     logoTapCount = 0;
-    window.location.href = "../admin/login.html";
+    window.location.href = "/admin/login.html";
   }
 });
 
@@ -56,7 +67,7 @@ function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.remove("hidden");
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2600);
+  window._toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2800);
 }
 
 /* Sync Delivery Zones & Payment Accounts */
@@ -222,7 +233,6 @@ function renderProducts() {
   });
 }
 
-/* Totals & Vodafone Cash Withdrawal Fee Calculation */
 function getSelectedZone() {
   return deliveryZones.find((z) => z.id === deliveryZoneSelect.value) || deliveryZones[0];
 }
@@ -372,7 +382,6 @@ document.getElementById("copyAccountBtn").addEventListener("click", async () => 
   }
 });
 
-/* Compress Screenshot to Base64 for Firestore */
 function compressImageFile(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -428,7 +437,6 @@ document.getElementById("removeScreenshotBtn").addEventListener("click", () => {
   document.getElementById("uploadLabelText").textContent = "اضغط لاختيار صورة إيصال التحويل";
 });
 
-/* GPS Location */
 document.getElementById("detectLocationBtn").addEventListener("click", () => {
   const statusEl = document.getElementById("locationStatusText");
   const locInput = document.getElementById("custLocationUrl");
@@ -450,10 +458,23 @@ document.getElementById("detectLocationBtn").addEventListener("click", () => {
   );
 });
 
-/* Submit Direct to Dashboard (No WhatsApp Redirect) */
+/* Submit Direct to Dashboard with Strict Validation */
 document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (cart.length === 0) return showToast("أضف منتجات للسلة أولاً");
+
+  const customerName = custNameInput.value.trim().replace(/\s+/g, " ");
+  const customerPhone = custPhoneInput.value.trim();
+
+  if (!/^[a-zA-Z\u0621-\u064A\s]{3,}$/.test(customerName)) {
+    custNameInput.focus();
+    return showToast("يرجى إدخال اسم صحيح مكون من حروف فقط (3 حروف على الأقل)");
+  }
+
+  if (!/^01[0125][0-9]{8}$/.test(customerPhone)) {
+    custPhoneInput.focus();
+    return showToast("رقم الموبايل يجب أن يكون 11 رقم إنجليزي ويبدأ بـ 010 أو 011 أو 012 أو 015");
+  }
 
   const paymentMethod = paymentMethodSelect.value;
   const requiresScreenshot = paymentMethod === "إنستا باي (InstaPay)" || paymentMethod === "فودافون كاش";
@@ -467,8 +488,6 @@ document.getElementById("checkoutForm").addEventListener("submit", async (e) => 
   btn.disabled = true;
   btn.textContent = "جاري تسجيل الطلب في النظام...";
 
-  const customerName = document.getElementById("custName").value.trim();
-  const customerPhone = document.getElementById("custPhone").value.trim();
   const { subtotal, delivery, cashWithdrawalFee, grandTotal, zone } = calculateTotals();
   const orderType = zone && zone.isDelivery ? "delivery" : "pickup";
   const deliveryZoneName = zone ? zone.name : "";
